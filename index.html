@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Augustine Wisely Bezalel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F7F5F0;--panel:#FFFFFF;--ink:#15171C;--muted:#6B6F76;--rule:#DCD7CD;
+  --accent:#0E6F74;--accent-2:#C2572B;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+    --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+  --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:clamp(24px,5vw,48px);
+  line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-size:clamp(26px,5.2vw,40px);line-height:1.08;margin:6px 0 0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.standfirst{margin:10px 0 0;max-width:58ch;color:var(--muted);font-size:clamp(14px,1.9vw,16px)}
+.standfirst b{color:var(--ink);font-weight:500}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:clamp(14px,2.4vw,20px)}
+.panel-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--paper);background:var(--ink);padding:2px 6px;border-radius:2px}
+.panel-head h2{margin:0;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--mono)}
+.plot{position:relative;width:100%;aspect-ratio:16/8;max-width:100%;min-height:210px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.node{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:8px 9px;margin:0;cursor:pointer;
+  font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--muted);white-space:nowrap;border-radius:3px;transition:color .18s ease}
+.node:hover{color:var(--ink)}
+.node[aria-current="true"]{color:var(--accent);font-weight:500}
+.node:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;margin-top:14px}
+.legend .k{font-family:var(--mono);font-size:12px;color:var(--accent-2);white-space:nowrap}
+.legend h3{margin:0;font-size:clamp(15px,2.2vw,17px);font-weight:600;letter-spacing:-.01em}
+.legend p{grid-column:2;margin:2px 0 0;font-size:14.5px;color:var(--muted);max-width:60ch;min-width:0}
+.legend p em{color:var(--ink);font-style:normal;font-weight:500}
+.bring{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.bring li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;font-size:14.5px;min-width:0}
+.bring span{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:4px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+footer a:hover{border-bottom-color:var(--accent)}
+.mail{display:inline-flex;align-items:center;gap:8px}
+.mail code{font-family:var(--mono);font-size:12.5px;color:var(--ink);user-select:all}
+.copy{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--rule);
+  color:var(--muted);padding:3px 7px;border-radius:2px;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--muted)}
+nav{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-top:4px}
+nav button{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:none;border:0;
+  border-bottom:2px solid transparent;color:var(--muted);padding:8px 2px;margin-right:22px;cursor:pointer;transition:color .16s ease}
+nav button:hover{color:var(--ink)}
+nav button[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent-2)}
+nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page{display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.page[hidden]{display:none}
+.tracks{display:grid;gap:0}
+.track{border-top:1px solid var(--rule)}
+.track:first-child{border-top:0}
+.track>button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;background:none;border:0;
+  padding:13px 0;margin:0;cursor:pointer;text-align:left;color:inherit;font-family:inherit}
+.track>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.track .num{font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:.08em}
+.track .ttl{font-size:clamp(15px,2.3vw,18px);font-weight:600;letter-spacing:-.012em;min-width:0;line-height:1.3}
+.track .sting{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0}
+.track[data-open="true"] .sting{color:var(--ink)}
+.track .chev{font-family:var(--mono);font-size:13px;color:var(--muted);transition:transform .2s ease}
+.track[data-open="true"] .chev{transform:rotate(45deg)}
+.track[data-open="true"] .ttl{color:var(--accent)}
+.body{display:none;padding:0 0 15px 0;margin-left:28px}
+.track[data-open="true"] .body{display:block}
+.body p{margin:0 0 9px;font-size:14.5px;color:var(--muted);max-width:62ch}
+.body p:last-child{margin-bottom:0}
+.body em{color:var(--ink);font-style:normal;font-weight:500}
+.body .why{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--accent);border-left:2px solid var(--rule);padding-left:10px}
+.cite{font-family:var(--mono);font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 14px;max-width:70ch}
+.cite i{color:var(--ink);font-style:normal}
+.qfig{position:relative;width:100%;aspect-ratio:16/5.4;min-height:148px;margin-bottom:4px}
+.qfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.capwrap{position:relative;width:100%;aspect-ratio:16/7;min-height:200px}
+.capwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.seg button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;background:none;border:0;color:var(--muted);padding:8px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hint{font-family:var(--mono);font-size:11.5px;color:var(--accent-2);letter-spacing:.02em;flex-basis:100%;min-height:1.4em}
+.mine{margin:0 0 13px;font-size:14px;color:var(--muted);max-width:62ch;border-left:2px solid var(--accent-2);padding-left:11px}
+.mine b{color:var(--ink);font-weight:500}
+.eq{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.prose p{margin:0 0 9px;font-size:14.5px;max-width:64ch}
+.prose p:last-child{margin-bottom:0}
+.prose p.lead{font-size:14.5px;font-weight:400;letter-spacing:0}
+.prose strong{font-weight:500}
+.caveat{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--muted);margin:11px 0 0;max-width:66ch}
+@media (max-width:520px){
+  .legend{grid-template-columns:1fr;gap:2px}
+  .legend p{grid-column:1}
+  .node{font-size:10px;padding:7px}
+  nav button{margin-right:16px;font-size:10px}
+  .body{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">for dr joanna su xian chong &middot; centre for sleep and cognition / macc</p>
+    <h1>Augustine Wisely Bezalel</h1>
+    <p class="standfirst" id="sf">Three questions I came away with from the 2024 paper, and where I think I could contribute.</p>
+  </header>
+  <nav>
+    <button data-p="1" aria-current="true">01 · what i'd contribute</button>
+    <button data-p="2">02 · how i read your result</button>
+    <button data-p="3">03 · what i've done</button>
+  </nav>
+  <div class="page" id="p1">
+  <section class="panel">
+    <div class="panel-head"><span class="tag">A</span><h2>three questions, after reading closely · tap one</h2></div>
+    <p class="cite">from <i>Additive effects of cerebrovascular disease functional connectome phenotype and plasma p&#8209;tau181 on longitudinal neurodegeneration and cognitive outcomes</i>, Chong et al., Alzheimer&rsquo;s &amp; Dementia 20(12), 2024.</p>
+    <div class="qfig"><canvas id="qf" aria-label="schematic of the selected question" role="img"></canvas></div>
+    <div class="tracks">
+
+      <div class="track" data-open="true">
+        <button aria-expanded="true"><span class="num">01</span><span class="ttl">Additive, not synergistic.<span class="sting">that conclusion rests on a non-significant interaction, and interactions need roughly four times the sample of main effects.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>This is the conclusion I kept returning to, because it is the one a reader will carry away and because it is <em>a null</em>. A non-significant interaction term is not evidence of additivity; it is compatible with additivity and with synergy the study could not detect.</p>
+          <p>The power arithmetic is harsh and well established. To detect an interaction of a given size you need on the order of <strong>four times</strong> the sample required for a main effect of the same size, and in practice interactions of interest are usually smaller than the main effects they sit between, which pushes the requirement higher again.</p>
+          <p>So a study well powered for both main effects, which yours clearly was since both were detected, can easily be underpowered for their interaction by a wide margin. The next tab is that power curve, with a real synergy present throughout.</p>
+          <p>The constructive version is an equivalence test on the interaction coefficient. If the confidence interval excludes synergies large enough to matter clinically, <em>&ldquo;additive&rdquo; becomes a positive finding instead of an absence</em>, and that is a considerably stronger paper.</p>
+          <p class="why">this is the most common inference error in exactly this design, and it is fixable without new data.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">02</span><span class="ttl">A continuous plasma marker against four rated cerebrovascular measures.<span class="sting">one side is assay-precise. the other is three counts and an ordinal grade.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>Plasma p&#8209;tau181 on a Simoa platform is continuous and precise. The cerebrovascular side is lacune count, cortical infarct count, microbleed count and a visual white matter grade: discrete, bounded, and in a memory-clinic cohort heavily concentrated at the upper end.</p>
+          <p>That asymmetry has a direct bearing on the interaction question. <em>A predictor compressed near its ceiling cannot carry an interaction even when one exists</em>, because the interaction needs variation in both factors to be visible. So the measurement scale and the power problem are the same problem viewed twice.</p>
+          <p>The fix sits on the imaging side rather than the assay side: a continuous, rater-free diffusion marker such as PSMD in place of a visual grade. <em>That is the pipeline I built at University Medical Center Groningen</em>, in FSL and Luigi, running unattended across a cohort.</p>
+          <p class="why">the half that can be improved is the imaging half, and it is the half I work on.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">03</span><span class="ttl">Longitudinal neurodegeneration and cognitive outcomes.<span class="sting">two outcome families, several measures each, and one shared hypothesis.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>Testing across neurodegeneration measures and cognitive measures multiplies the comparisons, and the measures within each family are correlated, so neither an uncorrected analysis nor a Bonferroni correction is quite right: one is too permissive, the other too strict given the correlation structure.</p>
+          <p>The proportionate tools are a false discovery rate correction within family, or a permutation-based maximum-statistic correction that respects the observed correlation between outcomes without assuming independence.</p>
+          <p>And the longitudinal outcomes carry the change-score problem on top: the reliability of a change is lower than the reliability of the measurements it comes from, which attenuates every association built on it.</p>
+          <p class="why">the correlation structure between outcomes is information, not just a nuisance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">B</span><h2>why this group</h2></div>
+    <p class="lead">I am writing to you rather than only to Prof Zhou because this is your paper, and because the questions I have are the ones a first author actually has to answer.</p>
+    <p class="lead">I should also say that I built a small interactive page around this paper some weeks ago when writing to Prof Chen, before I understood that the person who would know its answers was you.</p>
+  </section>
+  </div>
+  <div class="page" id="p2" hidden>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">C</span><h2>a real synergy, and the power to see it</h2></div>
+    <p class="mine"><b>A genuine synergistic interaction is present in every simulation below.</b> Nothing about the truth changes. Only the sample size does. Watch how often the interaction term reaches significance, and compare it with the main effects in the same data. <span class="eq">y = &beta;&#8321;x&#8321; + &beta;&#8322;x&#8322; + &beta;&#8323;x&#8321;x&#8322;</span></p>
+    <div class="capwrap"><canvas id="cap" aria-label="simulated power to detect an interaction effect across sample sizes" role="img"></canvas></div>
+    <div class="controls">
+      <span class="seg" role="group" aria-label="sample size">
+        <button id="n-150" aria-pressed="true">n = 150</button>
+        <button id="n-400" aria-pressed="false">n = 400</button>
+        <button id="n-1200" aria-pressed="false">n = 1200</button>
+      </span>
+      <span class="seg" role="group" aria-label="resample">
+        <button id="redraw" aria-pressed="false">new set of studies</button>
+      </span>
+      <span class="hint" id="hint">n = 150: the main effects are usually found, and the real interaction usually is not.</span>
+    </div>
+    <p class="caveat">Simulation. 200 studies at each sample size, with two standardised predictors, main effects of 0.25 each and a true interaction of 0.12, ordinary least squares, two-sided alpha 0.05. Effect sizes chosen to be plausible for this design rather than estimated from the paper. It shows the power gap between main effects and their interaction, not the power of any specific published analysis.</p>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">D</span><h2>what the reading buys</h2></div>
+    <p>An interaction is estimated from the <strong>product of two predictors</strong>, which has less variance to work with than either alone, so the same effect size is far harder to detect.</p>
+    <p>The practical result is a gap that surprises people: <strong>a design can be comfortably powered for both main effects and badly underpowered for their interaction</strong>, which is exactly the situation that produces an &ldquo;additive&rdquo; conclusion.</p>
+    <p>Compression makes it worse. Where one predictor is an ordinal grade concentrated near its ceiling, <strong>the product term has even less variance</strong>, so the measurement scale and the power problem compound.</p>
+    <p>The fix needs no new participants: report a confidence interval on the interaction coefficient, and an equivalence test against the smallest synergy that would change anything clinically. That converts a null into a claim.</p>
+  </section>
+  </div>
+  <div class="page" id="p3" hidden>
+
+  <section class="panel">
+    <div class="panel-head"><span class="tag">E</span><h2>state space of prior work</h2></div>
+    <div class="plot">
+      <canvas id="c"></canvas>
+      <button class="node" data-i="0" aria-current="true">pipelines at scale</button>
+      <button class="node" data-i="1">networks in dementia</button>
+      <button class="node" data-i="2">bodies, no sensors</button>
+      <button class="node" data-i="3">states from signals</button>
+    </div>
+    <div class="legend">
+      <span class="k" id="k">01</span>
+      <h3 id="t">pipelines at scale</h3>
+      <p id="d">An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort.</p>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">F</span><h2>what i'd bring</h2></div>
+    <ul class="bring">
+      <li><span>01</span><div>The continuous imaging half: a diffusion pipeline in FSL and Luigi at UMCG Groningen computing PSMD, rater-free, run unattended across a cohort.</div></li>
+      <li><span>02</span><div>Statistical care as a default: equivalence tests for nulls, FDR within outcome families, attenuation and change-score reliability reported rather than assumed.</div></li>
+      <li><span>03</span><div>Subject-specific haemodynamic response estimation from resting-state fMRI, from my ADNI thesis, for any connectome phenotype derived from BOLD.</div></li>
+      <li><span>04</span><div>Reproducible analysis in Python and R, version-controlled and documented well enough for the next person to rerun.</div></li>
+    </ul>
+  </section>
+  </div>
+
+  <footer>
+    <span class="mail"><code>augustine0521@gmail.com</code><button class="copy" id="cp">copy</button></span>
+    <a href="https://www.linkedin.com/in/augustine-w-bezalel-5a985a250" target="_blank" rel="noopener">linkedin</a>
+  </footer>
+</div>
+<script>
+const DATA = [
+  {k:"01", t:"pipelines at scale",
+   d:'An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort, relating arterial calcification to white-matter injury measured by PSMD, a continuous rater-free small-vessel-disease marker derived from DTI.'},
+  {k:"02", t:"networks in dementia",
+   d:'Final-year thesis: subject-specific haemodynamic response functions estimated from resting-state fMRI in the <em>ADNI</em> cohort, treating the vascular component of the BOLD signal as a measurement in its own right rather than a nuisance to regress away.'},
+  {k:"03", t:"bodies, no sensors",
+   d:'Gait disorders detected from Wi-Fi channel state information, nothing worn and nothing seen, validated on participants the model had never encountered. <em>IEEE SPS SIGMA grant (USD 4,000) with Dr Deepak Mishra, UNSW Sydney; submitted to ICASSP 2027</em>.'},
+  {k:"04", t:"states from signals",
+   d:'Affect from canine vocalisations (<em>41st World Veterinary Association Congress, Tokyo</em>) and a webcam gaze-tracking system for attention assessment in children with ASD (<em>finalist, NeuroDesign in HRI</em>). Hands-on MRI, PET and hybrid PET/MRI at <em>NIMHANS</em>; now in R&amp;D at <em>Siemens Healthineers</em>.'}
+];
+const SF = ["Three questions I came away with from the 2024 paper, and where I think I could contribute.","How much power an <b>interaction term</b> actually has.","Four years of measurement problems in imaging."];
+
+const MONO = '"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace';
+function chip(c,x,y,w,h,label,mode){
+  c.save();
+  if(mode==="ghost"){ c.setLineDash([3,3]); c.strokeStyle=col.accent2; c.globalAlpha=.75;
+    c.strokeRect(x,y,w,h); c.setLineDash([]); c.fillStyle=col.accent2; }
+  else { c.strokeStyle=col.rule; c.strokeRect(x,y,w,h); c.fillStyle = mode==="hot"?col.accent:col.muted; }
+  c.font="10.5px "+MONO; c.textAlign="center"; c.textBaseline="middle";
+  c.fillText(label,x+w/2,y+h/2+0.5); c.restore();
+}
+function lab(c,x,y,t,color,size,align){
+  c.save(); c.font=(size||10.5)+"px "+MONO; c.textAlign=align||"left";
+  c.textBaseline="middle"; c.fillStyle=color||col.muted; c.fillText(t,x,y); c.restore();
+}
+function rng(seed){ let s=seed>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
+function gauss(r){ let u=0,v=0; while(!u)u=r(); while(!v)v=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+function pear(a,b){
+  const n=a.length, ma=a.reduce((x,y)=>x+y,0)/n, mb=b.reduce((x,y)=>x+y,0)/n;
+  let sa=0,sb=0,sab=0;
+  for(let i=0;i<n;i++){ const da=a[i]-ma, db=b[i]-mb; sa+=da*da; sb+=db*db; sab+=da*db; }
+  return sab/Math.sqrt(sa*sb||1);
+}
+function hrfKern(len,TR,peak,disp){
+  const h=[];
+  for(let i=0;i<len;i++){
+    const t=i*TR;
+    const v=Math.pow(t/peak, peak*peak/(disp*disp))*Math.exp(-(t-peak)*peak/(disp*disp));
+    h.push(isFinite(v)&&v>0?v:0);
+  }
+  const s=h.reduce((x,y)=>x+y,0)||1;
+  return h.map(v=>v/s);
+}
+
+
+const qc=document.getElementById("qf"), qx=qc.getContext("2d");
+let qw=0,qh=0,qsel=0,qT=0,qm=0;
+function qResize(){ const r=fitCanvas(qc); if(r){ qw=r.width; qh=r.height; } }
+function qSelect(i){ if(i!==qsel){ qsel=i; qm=0; } }
+function qFrame(){
+  if(!qw) return;
+  qT+=dt; qm=Math.min(1,qm+dt*4);
+  qx.clearRect(0,0,qw,qh); qx.globalAlpha=.25+.75*qm;
+  if(qsel===0) qPow(); else if(qsel===1) qAsym(); else qFam();
+  qx.globalAlpha=1;
+}
+function qPow(){
+  lab(qx,qw*0.04,qh*0.13,"three effects, one sample",col.ink,11);
+  const L=qw*0.26,R=qw*0.94;
+  const rows=[["main effect A",0.93,col.accent],["main effect B",0.90,col.accent],["interaction",0.28,col.accent2]];
+  rows.forEach(([nm,p,c],i)=>{
+    const y=qh*0.32+i*qh*0.20;
+    qx.strokeStyle=col.rule; qx.strokeRect(L,y-qh*0.055,R-L,qh*0.11);
+    const pulse = i===2 ? (0.88+0.12*Math.sin(qT*2)) : 1;
+    qx.fillStyle=c; qx.globalAlpha=(.25+.75*qm)*0.5;
+    qx.fillRect(L,y-qh*0.055,(R-L)*p*pulse,qh*0.11);
+    qx.globalAlpha=.25+.75*qm;
+    lab(qx,qw*0.04,y,nm,i===2?col.accent2:col.muted,10);
+  });
+  lab(qx,L,qh*0.92,"power to detect, same data",col.muted,10);
+}
+function qAsym(){
+  lab(qx,qw*0.04,qh*0.13,"two scales, one model",col.ink,11);
+  const L=qw*0.06,R=qw*0.94;
+  const y1=qh*0.40, y2=qh*0.66;
+  const g=qx.createLinearGradient(L,0,R,0);
+  g.addColorStop(0,col.panel); g.addColorStop(1,col.accent);
+  qx.fillStyle=g; qx.globalAlpha=(.25+.75*qm)*0.5;
+  qx.fillRect(L,y1-qh*0.05,R-L,qh*0.10); qx.globalAlpha=.25+.75*qm;
+  qx.strokeStyle=col.rule; qx.strokeRect(L,y1-qh*0.05,R-L,qh*0.10);
+  lab(qx,L,qh*0.28,"plasma p-tau181, continuous",col.accent,10);
+  qx.strokeStyle=col.rule; qx.lineWidth=1;
+  qx.beginPath(); qx.moveTo(L,y2); qx.lineTo(R,y2); qx.stroke();
+  for(let k=0;k<4;k++){
+    const x=L+(R-L)*(0.62+k*0.11);
+    const on=Math.floor(qT*1.2)%4===k;
+    qx.fillStyle=on?col.accent2:col.muted;
+    qx.globalAlpha=(.25+.75*qm)*(on?1:.45);
+    qx.beginPath(); qx.arc(x,y2,on?5:3.2,0,Math.PI*2); qx.fill();
+    qx.globalAlpha=.25+.75*qm;
+  }
+  lab(qx,L,qh*0.80,"CeVD grade, bunched at the top",col.accent2,10);
+}
+function qFam(){
+  lab(qx,qw*0.04,qh*0.13,"two families of outcomes",col.ink,11);
+  const cols2=[[col.accent,"neurodegeneration",0.10],[col.accent2,"cognition",0.56]];
+  cols2.forEach(([c,nm,x0])=>{
+    for(let i=0;i<4;i++){
+      const x=qw*x0+ (i%2)*qw*0.14;
+      const y=qh*0.38+Math.floor(i/2)*qh*0.20;
+      chip(qx,x,y,qw*0.12,qh*0.14,"",(Math.floor(qT*1.5)%8)===(x0>0.3?i+4:i)?"hot":"plain");
+    }
+    lab(qx,qw*x0,qh*0.28,nm,c,10);
+  });
+  lab(qx,qw*0.04,qh*0.90,"correlated within, tested together",col.muted,10);
+}
+
+// ---- page 2 : interaction power
+const cc=document.getElementById("cap"), cx=cc.getContext("2d");
+let cw2=0,ch2=0,N=150,seed=83,cT=0,res=null;
+const B1=0.25,B2=0.25,B3=0.12,STUD=200;
+function capResize(){ const r=fitCanvas(cc); if(r){ cw2=r.width; ch2=r.height; } }
+function ols3(X,y){
+  // normal equations for 3 predictors + intercept, via Gaussian elimination
+  const p=4, A=[], b=[];
+  for(let i=0;i<p;i++){ A.push(new Array(p).fill(0)); b.push(0); }
+  for(let n=0;n<X.length;n++){
+    const row=[1,X[n][0],X[n][1],X[n][2]];
+    for(let i=0;i<p;i++){ for(let j=0;j<p;j++) A[i][j]+=row[i]*row[j]; b[i]+=row[i]*y[n]; }
+  }
+  const M=A.map((r,i)=>r.concat([b[i]]));
+  for(let c=0;c<p;c++){
+    let piv=c; for(let r2=c+1;r2<p;r2++) if(Math.abs(M[r2][c])>Math.abs(M[piv][c])) piv=r2;
+    const t=M[c]; M[c]=M[piv]; M[piv]=t;
+    for(let r2=0;r2<p;r2++){
+      if(r2===c) continue;
+      const f=M[r2][c]/(M[c][c]||1e-12);
+      for(let k=c;k<=p;k++) M[r2][k]-=f*M[c][k];
+    }
+  }
+  const beta=[]; for(let i=0;i<p;i++) beta.push(M[i][p]/(M[i][i]||1e-12));
+  // residual variance and SEs from the inverse of A (recomputed cheaply)
+  let rss=0;
+  for(let n=0;n<X.length;n++){
+    const pred=beta[0]+beta[1]*X[n][0]+beta[2]*X[n][1]+beta[3]*X[n][2];
+    rss+=(y[n]-pred)*(y[n]-pred);
+  }
+  const s2=rss/(X.length-p);
+  // invert A by Gauss-Jordan
+  const I=A.map((r,i)=>r.concat(A.map((_,j)=>i===j?1:0)));
+  for(let c=0;c<p;c++){
+    let piv=c; for(let r2=c+1;r2<p;r2++) if(Math.abs(I[r2][c])>Math.abs(I[piv][c])) piv=r2;
+    const t=I[c]; I[c]=I[piv]; I[piv]=t;
+    const d=I[c][c]||1e-12;
+    for(let k=0;k<2*p;k++) I[c][k]/=d;
+    for(let r2=0;r2<p;r2++){
+      if(r2===c) continue;
+      const f=I[r2][c];
+      for(let k=0;k<2*p;k++) I[r2][k]-=f*I[c][k];
+    }
+  }
+  const se=[]; for(let i=0;i<p;i++) se.push(Math.sqrt(Math.max(0,s2*I[i][p+i])));
+  return {beta:beta,se:se};
+}
+function compute(){
+  const r=rng(seed);
+  let hitA=0,hitB=0,hitI=0;
+  for(let s=0;s<STUD;s++){
+    const X=[],y=[];
+    for(let i=0;i<N;i++){
+      const x1=gauss(r), x2=gauss(r);
+      X.push([x1,x2,x1*x2]);
+      y.push(B1*x1+B2*x2+B3*x1*x2+gauss(r));
+    }
+    const f=ols3(X,y);
+    if(Math.abs(f.beta[1]/(f.se[1]||1e-9))>1.96) hitA++;
+    if(Math.abs(f.beta[2]/(f.se[2]||1e-9))>1.96) hitB++;
+    if(Math.abs(f.beta[3]/(f.se[3]||1e-9))>1.96) hitI++;
+  }
+  return {a:hitA/STUD,b:hitB/STUD,i:hitI/STUD};
+}
+function recompute(){ res=compute(); }
+function capFrame(){
+  if(!cw2) return;
+  cT+=dt;
+  if(!res) recompute();
+  cx.clearRect(0,0,cw2,ch2);
+  const L=cw2*0.30,R=cw2*0.66,T=ch2*0.22;
+  const rows=[["main effect A",res.a,col.accent],["main effect B",res.b,col.accent],["interaction",res.i,col.accent2]];
+  rows.forEach(([nm,p,c],i)=>{
+    const y=T+i*ch2*0.19;
+    cx.strokeStyle=col.rule; cx.strokeRect(L,y,R-L,ch2*0.12);
+    cx.fillStyle=c; cx.globalAlpha=.5;
+    cx.fillRect(L,y,(R-L)*p,ch2*0.12); cx.globalAlpha=1;
+    lab(cx,L-10,y+ch2*0.06,nm,i===2?col.accent2:col.muted,10.5,"right");
+    lab(cx,R+12,y+ch2*0.06,(p*100).toFixed(0)+"%",c,11);
+  });
+  for(let v=0;v<=1.0001;v+=0.25){
+    const x=L+(R-L)*v;
+    cx.strokeStyle=col.rule;
+    cx.beginPath(); cx.moveTo(x,T+ch2*0.50); cx.lineTo(x,T+ch2*0.50+5); cx.stroke();
+    lab(cx,x,T+ch2*0.50+17,(v*100).toFixed(0)+"%",col.muted,9.5,"center");
+  }
+  lab(cx,cw2*0.04,ch2*0.12,"how often each effect reaches significance, over "+STUD+" studies of n = "+N,col.ink,10.5);
+  lab(cx,cw2*0.04,ch2*0.86,"all three effects are genuinely present in every study",col.accent,10.5);
+  lab(cx,cw2*0.04,ch2*0.93,"main effects 0.25 each, true interaction 0.12",col.muted,10);
+}
+function press(id,on){ document.getElementById(id).setAttribute("aria-pressed",on?"true":"false"); }
+function upd(){
+  press("n-150",N===150); press("n-400",N===400); press("n-1200",N===1200);
+  recompute();
+  document.getElementById("hint").textContent =
+    "n = "+N+": main effects found "+(res.a*100).toFixed(0)+"% of the time, the real interaction only "+
+    (res.i*100).toFixed(0)+"%.";
+}
+document.getElementById("n-150").onclick=()=>{N=150;upd();};
+document.getElementById("n-400").onclick=()=>{N=400;upd();};
+document.getElementById("n-1200").onclick=()=>{N=1200;upd();};
+document.getElementById("redraw").onclick=()=>{seed=(seed*7919+13)%100000;upd();};
+upd();
+
+const P = [[0.13,0.70],[0.39,0.28],[0.63,0.64],[0.88,0.26]];
+const SEG = 110;
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const nodes = [...document.querySelectorAll(".node")];
+const kEl = document.getElementById("k"), tEl = document.getElementById("t"), dEl = document.getElementById("d");
+let W=0,H=0,path=[],sel=0,pos=0,target=0,col={};
+let last = performance.now(), dt = 1/60;
+
+function readColors(){
+  const s = getComputedStyle(document.documentElement);
+  col = {rule:s.getPropertyValue("--rule").trim(),accent:s.getPropertyValue("--accent").trim(),
+    accent2:s.getPropertyValue("--accent-2").trim(),muted:s.getPropertyValue("--muted").trim(),
+    panel:s.getPropertyValue("--panel").trim(),ink:s.getPropertyValue("--ink").trim(),
+    paper:s.getPropertyValue("--paper").trim()};
+}
+function catmull(p0,p1,p2,p3,t){
+  const t2=t*t,t3=t2*t;
+  return [0.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+          0.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)];
+}
+function buildPath(){
+  path=[]; const pts=[P[0],...P,P[P.length-1]];
+  for(let i=1;i<pts.length-2;i++)
+    for(let j=0;j<SEG;j++){ const q=catmull(pts[i-1],pts[i],pts[i+1],pts[i+2],j/SEG); path.push([q[0]*W,q[1]*H]); }
+  path.push([P[P.length-1][0]*W,P[P.length-1][1]*H]);
+}
+function fitCanvas(el){
+  if(!el) return null;
+  const r = el.getBoundingClientRect();
+  if(!r.width || !r.height) return null;
+  const dpr = Math.min(window.devicePixelRatio||1,2);
+  el.width = Math.round(r.width*dpr); el.height = Math.round(r.height*dpr);
+  el.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
+  return r;
+}
+function resize(){
+  const r = fitCanvas(cv); if(!r) return;
+  W = r.width; H = r.height; buildPath();
+  nodes.forEach((n,i)=>{ n.style.left=(P[i][0]*100)+"%"; n.style.top=(P[i][1]*100-(i%2?13:-13))+"%"; });
+}
+function drawStateSpace(){
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle=col.rule; ctx.lineWidth=1; ctx.beginPath();
+  for(let i=1;i<6;i++){const x=W*i/6;ctx.moveTo(x,0);ctx.lineTo(x,H);}
+  for(let i=1;i<4;i++){const y=H*i/4;ctx.moveTo(0,y);ctx.lineTo(W,y);}
+  ctx.stroke();
+  ctx.strokeStyle=col.accent; ctx.globalAlpha=.34; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(path[0][0],path[0][1]);
+  for(const pt of path) ctx.lineTo(pt[0],pt[1]);
+  ctx.stroke(); ctx.globalAlpha=1;
+  P.forEach((p,i)=>{
+    const x=p[0]*W,y=p[1]*H,on=i===sel;
+    if(on){
+      ctx.strokeStyle=col.accent; ctx.globalAlpha=.4; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(x,y,13,0,Math.PI*2); ctx.stroke();
+      ctx.globalAlpha=.18; ctx.beginPath(); ctx.arc(x,y,20,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1;
+    }
+    ctx.fillStyle=on?col.accent:col.muted; ctx.globalAlpha=on?1:.5;
+    ctx.beginPath(); ctx.arc(x,y,on?4.5:3,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
+  });
+  pos += (target-pos)*0.075;
+  const idx=Math.max(0,Math.min(path.length-1,Math.round(pos)));
+  const d0=path[idx];
+  ctx.fillStyle=col.panel; ctx.beginPath(); ctx.arc(d0[0],d0[1],7,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=col.accent2; ctx.beginPath(); ctx.arc(d0[0],d0[1],4,0,Math.PI*2); ctx.fill();
+}
+function select(i){
+  sel=i; target=i*SEG;
+  const d=DATA[i]; kEl.textContent=d.k; tEl.textContent=d.t; dEl.innerHTML=d.d;
+  nodes.forEach((n,j)=>n.setAttribute("aria-current",j===i?"true":"false"));
+}
+nodes.forEach(n=>n.addEventListener("click",()=>select(+n.dataset.i)));
+cv.addEventListener("click",e=>{
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  let best=-1,bd=30;
+  P.forEach((p,i)=>{const d=Math.hypot(p[0]*W-mx,p[1]*H-my); if(d<bd){bd=d;best=i;}});
+  if(best>=0) select(best);
+});
+document.getElementById("cp").addEventListener("click",async e=>{
+  const btn=e.currentTarget;
+  try{ await navigator.clipboard.writeText("augustine0521@gmail.com"); btn.textContent="copied"; }
+  catch(_){ btn.textContent="select it"; }
+  setTimeout(()=>btn.textContent="copy",1500);
+});
+const navBtns=[...document.querySelectorAll("nav button")];
+const pageEls=[1,2,3].map(i=>document.getElementById("p"+i));
+function show(p){
+  pageEls.forEach((el,i)=>{ if(el) el.hidden = (i+1)!==p; });
+  navBtns.forEach(b=>b.setAttribute("aria-current", (+b.dataset.p)===p ? "true":"false"));
+  document.getElementById("sf").innerHTML = SF[p-1];
+  if(p===1) qResize();
+  if(p===2) capResize();
+  if(p===3) resize();
+  if(location.hash !== "#"+p) history.replaceState(null,"","#"+p);
+}
+navBtns.forEach(b=>b.addEventListener("click",()=>show(+b.dataset.p)));
+document.querySelectorAll(".track>button").forEach((b,i)=>{
+  b.addEventListener("click",()=>{
+    const tr=b.parentElement, open=tr.dataset.open==="true";
+    document.querySelectorAll(".track").forEach(t=>{t.dataset.open="false";t.querySelector("button").setAttribute("aria-expanded","false");});
+    if(!open){ tr.dataset.open="true"; b.setAttribute("aria-expanded","true"); qSelect(i); }
+  });
+});
+function frame(){
+  const now=performance.now();
+  dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(W) drawStateSpace();
+  qFrame(); capFrame();
+  requestAnimationFrame(frame);
+}
+readColors();
+if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").addEventListener)
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",readColors);
+new ResizeObserver(()=>{resize();qResize();capResize();}).observe(document.body);
+window.addEventListener("resize",()=>{resize();qResize();capResize();});
+select(0);
+qSelect(0);
+const hv=parseInt((location.hash||"").slice(1),10);
+show(hv>=1&&hv<=3?hv:1);
+requestAnimationFrame(frame);
+
+
+</script>
+</body>
+</html>
